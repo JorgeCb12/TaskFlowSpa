@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "name": "Jorge",
+      "lastname": "Corrales",
+      "email": "jorgecorrales@gmail.com",
+      "password": "jorge123",
+      "role": "USER",
+      "id": "99P-rbwnNv0"
+    },
+    {
+      "name": "Juan",
+      "lastname": "Carlos",
+      "email": "juank@gmail.com",
+      "password": "juan123",
+      "role": "ADMIN",
+      "id": "9Rn1FehPRKU"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "crear crud",
+      "description": "desarrollar las funciones crud, con react y vite",
+      "status": "Pendiente",
+      "date": "2026-06-17",
+      "id": "fGkegqRtOeE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
