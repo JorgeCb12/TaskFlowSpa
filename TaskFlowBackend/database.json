@@ -15,15 +15,64 @@
       "password": "juan123",
       "role": "ADMIN",
       "id": "9Rn1FehPRKU"
+    },
+    {
+      "name": "Elian jose",
+      "lastname": "Torres",
+      "email": "elian@gmail.com",
+      "password": "elian123",
+      "role": "USER",
+      "id": "cF5vq39qnCY"
     }
   ],
   "tasks": [
     {
-      "title": "crear crud",
-      "description": "desarrollar las funciones crud, con react y vite",
+      "title": "admistracion de rutas",
+      "description": "administrar las rutas con routes/router",
       "status": "Pendiente",
-      "date": "2026-06-17",
-      "id": "fGkegqRtOeE"
+      "date": "2026-06-09",
+      "userId": "9Rn1FehPRKU",
+      "id": "4pfrDj8TTTA"
+    },
+    {
+      "title": "Implementar autenticación con JWT",
+      "description": "Desarrollar el sistema de autenticación utilizando JSON Web Tokens (JWT). Los usuarios deberán poder iniciar sesión con correo electrónico y contraseña, recibiendo un token válido para acceder a recursos protegidos de la API.",
+      "status": "Pendiente",
+      "date": "2026-06-10",
+      "userId": "99P-rbwnNv0",
+      "id": "qdjG2-w6mZo"
+    },
+    {
+      "title": "Crear módulo de gestión de usuarios",
+      "description": "Implementar las operaciones CRUD para usuarios. El sistema debe permitir crear, consultar, actualizar y desactivar cuentas de usuario, validando permisos según el rol asignado.",
+      "status": "Completada",
+      "date": "2026-06-06",
+      "userId": "99P-rbwnNv0",
+      "id": "i3rDi8sx79Q"
+    },
+    {
+      "title": "Integrar pasarela de pagos",
+      "description": "Conectar la aplicación con una pasarela de pagos externa para procesar transacciones en línea. Deben manejarse pagos exitosos, rechazados y cancelados, registrando cada evento en la base de datos.",
+      "status": "En progreso",
+      "date": "2026-06-10",
+      "userId": "cF5vq39qnCY",
+      "id": "4f0u0Vnrwxc"
+    },
+    {
+      "title": "Optimizar consultas de base de datos",
+      "description": "Analizar y mejorar el rendimiento de las consultas más utilizadas por el sistema. Revisar índices, relaciones y consultas complejas para reducir los tiempos de respuesta.",
+      "status": "Completada",
+      "date": "2026-06-08",
+      "userId": "cF5vq39qnCY",
+      "id": "z22rpUwq2DY"
+    },
+    {
+      "title": "Desarrollar dashboard de métricas",
+      "description": "Crear un panel administrativo que muestre indicadores clave del sistema, incluyendo usuarios activos, ventas diarias, errores registrados y rendimiento general de la aplicación.",
+      "status": "Pendiente",
+      "date": "2026-06-12",
+      "userId": "9Rn1FehPRKU",
+      "id": "t3lxfVA902M"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

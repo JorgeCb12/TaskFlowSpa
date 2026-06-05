@@ -1,28 +1,36 @@
 import { getUsers } from "./users.service";
 
 export const login = async (email, password) => {
-  const users = await getUsers();
+  try {
+    const users = await getUsers();
 
-  const user = users.find((user) => user.email === email);
+    // Buscar el usuario por email
+    const user = users.find((u) => u.email === email);
 
-  if (!user) {
-    throw new Error("Usuario no encontrado");
+    // Validaciones básicas
+    if (!user) throw new Error("Usuario no encontrado");
+    if (user.password !== password) throw new Error("Contraseña incorrecta");
+
+    // Usamos 'destructuring' para extraer el password y quedarnos con el resto de los datos (...userRest)
+    const { password: _, ...userSafeData } = user;
+
+    // PERSISTENCIA
+    localStorage.setItem("user", JSON.stringify(userSafeData));
+
+    return userSafeData;
+  } catch (error) {
+    throw error;
   }
-
-  if (user.password !== password) {
-    throw new Error("Contraseña incorrecta");
-  }
-
-  localStorage.setItem("user", JSON.stringify(user));
-
-  return user;
 };
 
 export const getCurrentUser = () => {
-  const user = JSON.parse(localStorage.getItem("user"));
-
-  console.log("Usuario actual:", user);
-  return user;
+  try {
+    const userData = localStorage.getItem("user");
+    return userData ? JSON.parse(userData) : null;
+  } catch (error) {
+    console.error("Error al obtener el usuario de localStorage", error);
+    return null;
+  }
 };
 
 export const logout = () => {

@@ -1,11 +1,11 @@
 import { renderHome } from "../views/home";
 import { renderLogin, setupLogin } from "../views/auth/login";
 import { renderRegister, setupRegister } from "../views/auth/register";
-import { renderDashboard } from "../views/users/dashboard";
-import { renderAdmin } from "../views/users/admin";
+import { renderDashboard, setupDashboard } from "../views/users/dashboard";
+import { renderAdmin, setupAdmin } from "../views/users/admin";
 import { renderTasks, setupTask } from "../views/tasks/task";
 import { renderTaskForm, setupTaskForm } from "../views/tasks/task-form";
-import { renderProfile } from "../views/users/profile";
+import { renderProfile, setupProfile } from "../views/users/profile";
 import { renderNotFound } from "../views/auth/not-found";
 
 export const routes = {
@@ -22,7 +22,7 @@ export const routes = {
   },
   "/dashboard": {
     render: renderDashboard,
-    //setup: setupDashboard,
+    setup: setupDashboard,
     isPrivate: true,
   },
   "/tasks": {
@@ -37,12 +37,13 @@ export const routes = {
   },
   "/profile": {
     render: renderProfile,
-    //setup: setupProfile,
+    setup: setupProfile,
     isPrivate: true,
   },
 
   "/admin": {
     render: renderAdmin,
+    setup: setupAdmin,
     isPrivate: true,
     requiredRole: "ADMIN",
   },

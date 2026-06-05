@@ -1,29 +1,52 @@
 const URL_USERS = "http://localhost:3000/users";
 
 export const createUser = async (newUser) => {
-  const response = await fetch(URL_USERS, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(newUser),
-  });
+  const userData = {
+    ...newUser,
+    role: newUser.role || "USER", // Rol por defecto
+  };
 
-  if (!response.ok) {
-    throw new Error(
-      `Error al registrar un usuario. URL: ${URL_USERS}. Estado: ${response.status} ${response.statusText}`,
-    );
+  try {
+    const response = await fetch(URL_USERS, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Fallo en el registro. Status: ${response.status}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error en createUser (service):", error);
+    throw error;
   }
-  return await response.json();
 };
 
 export const getUsers = async () => {
-  const response = await fetch(URL_USERS);
+  try {
+    const response = await fetch(URL_USERS);
 
-  if (!response.ok) {
-    throw new Error(
-      `Error al obtener el usuarios. URL: ${URL_USERS}. Estado: ${response.status} ${response.statusText}`,
-    );
+    if (!response.ok) {
+      throw new Error("No se pudieron cargar los usuarios de la API.");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Error en getUsers (service):", error);
+    throw error;
   }
+};
+
+export const updateUser = async (id, updatedFields) => {
+  const response = await fetch(`${URL_USERS}/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(updatedFields),
+  });
+  if (!response.ok) throw new Error("No se pudo actualizar el usuario.");
   return await response.json();
 };
